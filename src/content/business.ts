@@ -3,18 +3,18 @@
  * the "who we are" line in the Terms.
  *
  * The payment gateway's onboarding checks these against the documents the
- * business submitted: the address has to match the electricity bill character
- * for character, and the email and phone have to be the ones on the merchant
- * application. So nothing here is a guess. An empty string means "not
+ * business submitted: the operator and address are the business's FBR
+ * registration (its taxpayer registration certificate), and the email and
+ * phone have to be the ones on the merchant application. So nothing here is a guess. An empty string means "not
  * confirmed yet", and every place that reads this renders nothing for an empty
  * field rather than a placeholder — a footer reading "Address: TBC" is worse
  * than no line at all.
  */
 export const BUSINESS = {
   /** The legal name the shop trades under — the registered person or business. */
-  operator: "",
-  /** Exactly as printed on the utility bill submitted to the gateway. */
-  address: "JINNAH ST ZAKRIYA TOWN, BASAN RD, MULTAN",
+  operator: "Everstone Enterprise",
+  /** The registered business address, as on the FBR registration certificate. */
+  address: "House No 7, Kharal House, Jinnah Chowk, Zakaria Town, Bosan Road, Multan Cantt, Multan, Pakistan",
   email: "orders@brikc.it",
   /** As people dial it from anywhere, country code first. */
   phone: "+92 328 5511771",
@@ -27,7 +27,7 @@ export const BUSINESS = {
 }
 
 /** The date printed under each policy's title. Change it when the words change. */
-export const POLICIES_UPDATED = "16 October 2026"
+export const POLICIES_UPDATED = "26 November 2026"
 
 /** The footer's Help column: how to reach us, then the policies. */
 export const POLICY_LINKS = [

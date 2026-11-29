@@ -27,9 +27,13 @@ export default async function TermsPage() {
         <p>
           brikc.it is an online shop in Pakistan selling brick-built scale models of cars, bikes and racing cars, and
           display frames for them
-          {BUSINESS.operator ? `, run by ${BUSINESS.operator}` : ""}.
-          {BUSINESS.address ? ` Our address is ${BUSINESS.address}.` : ""}
+          {BUSINESS.operator ? `, run by ${BUSINESS.operator}, a sole proprietorship registered with the FBR` : ""}.
         </p>
+        {BUSINESS.address && (
+          <p>
+            Our registered business address is {BUSINESS.address}.
+          </p>
+        )}
       </Section>
 
       <Section n={2} title="What we sell">
