@@ -132,6 +132,13 @@ body {
     background-position: 0% 50%;
   }
 }
+/* The dark band's wine-tinted sweep: Best Sellers, the policy pages' header
+   and the site header all draw this one gradient. Pair it with
+   .animated-gradient to make it drift. */
+.band-gradient {
+  background-image: linear-gradient(120deg, #0b0b0d 0%, #1a0c11 35%, #2a0812 60%, #0b0b0d 100%);
+}
+
 .animated-gradient {
   background-size: 200% 200%;
   animation: gradient-drift 14s ease infinite;

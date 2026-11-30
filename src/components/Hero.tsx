@@ -56,6 +56,25 @@ export function Hero({ categories }: { categories: StoreCategory[] }) {
 
   useEffect(() => setMounted(true), [])
 
+  /**
+   * How far down the page the hero starts: the bars and the header above it.
+   * The hero fills the screen below them, and their height is not fixed (the
+   * banner can be dismissed or wrap onto two lines on a phone, and the sale bar
+   * comes and goes), so it is measured rather than guessed. Re-measured
+   * whenever the page above changes size; the hero's own growth leaves its top
+   * where it was, so this settles after one pass.
+   */
+  const [top, setTop] = useState<number | null>(null)
+  useEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const measure = () => setTop(Math.round(el.getBoundingClientRect().top + window.scrollY))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.documentElement)
+    return () => observer.disconnect()
+  }, [])
+
   const go = useCallback(
     (next: number) => {
       setIndex(((next % slides.length) + slides.length) % slides.length)
@@ -130,17 +149,18 @@ export function Hero({ categories }: { categories: StoreCategory[] }) {
     <section
       ref={frame}
       /**
-       * The height is set here rather than left to the copy.
-       *
-       * A cover is about 2.4 wide to 1 tall. Let the section be as short as its
-       * text wants and it ends up nearer 3:1, and object-cover answers that by
-       * cutting the top and bottom off the photograph — which reads as the
-       * image being zoomed in. 42vw is 2.38:1, so on a wide screen almost
-       * nothing is cropped, and the clamp keeps it sane at both extremes.
+       * The hero fills the screen below the bars and the header, on any device:
+       * the small viewport height (svh, so a phone's collapsing address bar
+       * doesn't make it jump) less where the hero starts. Before that is
+       * measured, 11rem stands in for the bars and header, which is close
+       * enough that the correction is a few pixels. Never shorter than 30rem,
+       * so the copy always fits. A browser without svh ignores the inline
+       * height and keeps the class's photo-shaped clamp.
        */
       className={`relative isolate min-h-[clamp(30rem,42vw,44rem)] overflow-hidden ${
         many ? "cursor-grab touch-pan-y select-none active:cursor-grabbing" : ""
       }`}
+      style={{ minHeight: `max(30rem, calc(100svh - ${top === null ? "11rem" : `${top}px`}))` }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

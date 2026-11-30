@@ -676,7 +676,11 @@ reference). Tailwind v4 with no config file; everything lives in `src/app/global
   on it runs between the first two and `--primary-2` stays decorative. Reach for a
   token, not a hex. The exceptions are deliberate literals: the page's chrome (`#0b0b0d`) and
   the brand gradients. The header, the footer and the Best Sellers band are all that one black,
-  so the page opens and closes on the same colour; `#121114` is the band's second stop.
+  so the page opens and closes on the same colour; `#121114` is the band's second stop. The
+  header, the footer and the Best Sellers band also share the band's drifting wine sweep,
+  `.band-gradient` in `globals.css` with `.animated-gradient`, and its red glows (blurred
+  circles in the band, flattened to two radial gradients in `ChromeBackdrop` in `Layout.tsx`,
+  which the header and footer both draw).
 - The chrome being dark is what makes the lockup legible: its wordmark is a pale metal, and on
   the light header it measured 2.03:1. The Cart button is `--primary`, the only red control in
   the header, and its count badge inverts to white because red on red is not a badge.

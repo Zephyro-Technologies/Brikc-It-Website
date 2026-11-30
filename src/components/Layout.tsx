@@ -138,17 +138,19 @@ export function Nav({ banner = "", hasDisplays = true }: { banner?: string; hasD
         </div>
       )}
 
-      {/* Dark, the same #0b0b0d the footer and the Best Sellers band use. The
-          lockup's wordmark is a pale metal drawn for exactly this — on the
-          light background it sat at 2:1. Scrolled, it goes translucent and
-          blurs so the page moves underneath it rather than behind a slab. */}
+      {/* Dark, with the Best Sellers band's drifting wine gradient over the
+          #0b0b0d the footer uses. The lockup's wordmark is a pale metal drawn
+          for exactly this — on the light background it sat at 2:1. Scrolled,
+          it goes translucent and blurs so the page moves underneath it rather
+          than behind a slab. */}
       <header
-        className={`sticky top-0 z-40 border-b transition-all ${
+        className={`sticky top-0 z-40 isolate border-b transition-all ${
           scrolled
-            ? "border-white/10 bg-[#0b0b0d]/90 shadow-[var(--shadow-2)] backdrop-blur-md"
+            ? "border-white/10 bg-[#0b0b0d]/80 shadow-[var(--shadow-2)] backdrop-blur-md"
             : "border-transparent bg-[#0b0b0d]"
         }`}
       >
+        <ChromeBackdrop faded={scrolled} />
         <nav className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center" aria-label="brikc.it — home">
             <Logo className="h-12" />
@@ -193,7 +195,7 @@ export function Nav({ banner = "", hasDisplays = true }: { banner?: string; hasD
         </nav>
 
         {menuOpen && (
-          <div className="border-t border-white/10 bg-[#0b0b0d] px-4 py-2 lg:hidden">
+          <div className="border-t border-white/10 px-4 py-2 lg:hidden">
             {nav.map((n) => (
               <Link
                 key={n.to}
@@ -374,6 +376,31 @@ export function CartDrawer() {
 // call inside JSX could.
 const YEAR = new Date().getFullYear()
 
+
+/**
+ * The header's and footer's background, so the page opens and closes on the
+ * same colour: the Best Sellers band's drifting wine sweep over #0b0b0d, and
+ * its two red glows, flattened to radial gradients — one top left, one bottom
+ * right, where the band has them. `faded` thins the sweep for the header once
+ * it turns translucent on scroll. The parent must be positioned and `isolate`.
+ */
+function ChromeBackdrop({ faded = false }: { faded?: boolean }) {
+  return (
+    <>
+      <div
+        aria-hidden
+        className={`band-gradient animated-gradient pointer-events-none absolute inset-0 -z-10 transition-opacity ${
+          faded ? "opacity-65" : "opacity-80"
+        }`}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(28%_160%_at_12%_0%,rgb(211_31_46/0.17),transparent_70%),radial-gradient(30%_160%_at_88%_100%,rgb(240_56_74/0.12),transparent_70%)]"
+      />
+    </>
+  )
+}
+
 export function Footer({
   instagram = "@brikc.it",
   hasDisplays = true,
@@ -384,12 +411,14 @@ export function Footer({
   const nav = navLinks(hasDisplays)
   const handle = instagram.replace(/^@/, "")
   return (
-    /* Dark, like the Best Sellers band — the same two literals, not tokens,
+    /* Dark, like the Best Sellers band and the header, with the same backdrop
+       as the header — the same literals, not tokens,
        because this is a deliberate inversion rather than a surface the theme
        decides. The logo's wordmark is a pale metal drawn to sit on dark: at
        1.4:1 against the light background it could not be read at all, and at
        12.9:1 here it is what it was made to be. */
-    <footer className="bg-[#0b0b0d] text-white">
+    <footer className="relative isolate overflow-hidden bg-[#0b0b0d] text-white">
+      <ChromeBackdrop />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="inline-flex" aria-label="brikc.it — home">

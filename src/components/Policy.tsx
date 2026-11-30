@@ -25,7 +25,7 @@ const RED_GRADIENT = "bg-[linear-gradient(135deg,var(--primary),var(--primary-de
 function DarkBackdrop() {
   return (
     <>
-      <div className="animated-gradient absolute inset-0 bg-[linear-gradient(120deg,#0b0b0d_0%,#1a0c11_35%,#2a0812_60%,#0b0b0d_100%)] opacity-90" />
+      <div className="animated-gradient absolute inset-0 band-gradient opacity-90" />
       <div className="float-slow absolute -top-10 -left-24 h-72 w-72 rounded-full bg-[var(--primary)]/25 blur-3xl" />
       <div
         className="float-slow absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-[var(--primary-2)]/20 blur-3xl"
