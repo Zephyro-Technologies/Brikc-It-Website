@@ -522,6 +522,7 @@ an inline script.
 | `/best-sellers`, `/displays`, `/displays/[slug]`, `/booklets`, `/guides` | prerendered, `revalidate = 3600` | all read the database; a content or catalogue save rebuilds them |
 | `/contact`, `/how-it-works`, `/terms`, `/refund-policy`, `/shipping-policy` | prerendered, `revalidate = 86400` | read only settings, and a settings save sweeps every page |
 | `/frames` | redirect | `redirect("/displays")`, so old links don't 404 |
+| `/blessed-friday` | redirect | to `/shop`, in `next.config.ts` so the query string (an ad's `fbclid`) is kept; the sale ended 30 Nov 2026 |
 | `/sitemap.xml` | prerendered, `revalidate = 3600` | names every build and booklet; a product or guide change rebuilds it |
 | `/robots.txt` | static | — |
 | `/checkout`, `/checkout/confirmation` | `force-dynamic` | a stale copy could quote an old total or an old bank account |
