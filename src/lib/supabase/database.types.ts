@@ -907,6 +907,39 @@ export type Database = {
           },
         ]
       }
+      review_products: {
+        Row: {
+          id: string
+          product_id: string
+          review_id: string
+        }
+        Insert: {
+          id?: string
+          product_id: string
+          review_id: string
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          review_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "review_products_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reviews: {
         Row: {
           build: string

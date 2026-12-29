@@ -1,6 +1,7 @@
 import { supabase } from "./supabase/client"
 import { normaliseWhatsapp } from "./checkout"
 import { FORMAT_LABELS, FRAME_LABELS } from "../data"
+import { isSellable } from "./product-view"
 import type {
   BundleItem,
   Category,
@@ -244,6 +245,16 @@ function unwrap<T>(what: string, res: { data: T | null; error: { message: string
   return res.data
 }
 
+/**
+ * Buyable builds first, sold-out and unavailable ones after, each group keeping
+ * the order it came in (Array.prototype.sort is stable). Every list on the site
+ * starts from here — the homepage's first four, its best sellers, /best-sellers
+ * and the /shop grid — so a sold-out build never takes a top slot.
+ */
+function sellableFirst(products: Product[]): Product[] {
+  return [...products].sort((a, b) => Number(isSellable(b)) - Number(isSellable(a)))
+}
+
 /** /shop and the homepage show models only — displays never appear in the grid. */
 export async function getProducts(): Promise<Product[]> {
   const res = await supabase()
@@ -253,7 +264,7 @@ export async function getProducts(): Promise<Product[]> {
     // them. A display does not — it has its own page and its own grid.
     .in("kind", ["model", "bundle"])
     .order("created_at")
-  return (unwrap("products", res) as unknown as ProductRow[]).map((r) => toProduct(r))
+  return sellableFirst((unwrap("products", res) as unknown as ProductRow[]).map((r) => toProduct(r)))
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
@@ -295,7 +306,9 @@ export async function getDisplays(): Promise<Product[]> {
     .select(DISPLAY_SELECT)
     .eq("kind", "display")
     .order("created_at")
-  return (unwrap("displays", res) as unknown as DisplayRow[]).map((r) => toProduct(r, r.product_variants))
+  return sellableFirst(
+    (unwrap("displays", res) as unknown as DisplayRow[]).map((r) => toProduct(r, r.product_variants)),
+  )
 }
 
 /** A display's detail page is /displays/<slug>, never /shop/<slug>. */
@@ -358,15 +371,41 @@ export async function getFeaturedReviews(): Promise<Review[]> {
  * view, and a query that only works because of who is asking is a trap.
  */
 export async function getProductReviews(slug: string): Promise<Review[]> {
-  const res = await supabase()
-    .from("reviews")
-    .select(
-      "name, handle, quote, build, rating, source, sort, review_media ( kind, url ), products!inner ( slug, product_images ( url, sort ) )",
-    )
-    .eq("products.slug", slug)
-    .eq("status", "published")
-    .order("sort")
-  return unwrap("product reviews", res).map(toReview)
+  const db = supabase()
+  const [main, also] = await Promise.all([
+    // Reviews whose main build is this one.
+    db
+      .from("reviews")
+      .select(
+        "id, name, handle, quote, build, rating, source, sort, review_media ( kind, url ), products!inner ( slug, product_images ( url, sort ) )",
+      )
+      .eq("products.slug", slug)
+      .eq("status", "published")
+      .order("sort"),
+    // Reviews that name this build as one of their others (review_products).
+    // On this page the card shows this build, not the review's main one — the
+    // photograph should match the page it sits on.
+    db
+      .from("review_products")
+      .select(
+        "reviews!inner ( id, name, handle, quote, build, rating, source, sort, status, review_media ( kind, url ) ), products!inner ( slug, product_images ( url, sort ) )",
+      )
+      .eq("products.slug", slug)
+      .eq("reviews.status", "published"),
+  ])
+  type Row = Parameters<typeof toReview>[0] & { id: string; sort: number }
+  const rows = unwrap("product reviews", main) as unknown as Row[]
+  const seen = new Set(rows.map((r) => r.id))
+  for (const link of unwrap("product reviews (other builds)", also) as unknown as {
+    reviews: Omit<Row, "products">
+    products: Row["products"]
+  }[]) {
+    if (seen.has(link.reviews.id)) continue
+    seen.add(link.reviews.id)
+    rows.push({ ...link.reviews, products: link.products })
+  }
+  // One list in the order the admin arranged, wherever each review came from.
+  return rows.sort((a, b) => a.sort - b.sort).map(toReview)
 }
 
 function toReview(r: {

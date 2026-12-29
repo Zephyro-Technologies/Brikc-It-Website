@@ -10,6 +10,7 @@ import {
   type Product,
   type StoreCategory,
 } from "../data"
+import { isSellable } from "../lib/product-view"
 import { ComingSoon, ProductCard, Reveal, SectionHead } from "./ui"
 
 const SORTS = [
@@ -76,9 +77,13 @@ export default function ShopView({
     }
     if (band) list = list.filter((p) => inPriceBand(p, band))
 
-    if (sort === "price-asc") list.sort((a, b) => fromPrice(a) - fromPrice(b))
-    else if (sort === "price-desc") list.sort((a, b) => fromPrice(b) - fromPrice(a))
-    else list.sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+    // Whatever the sort, a build that can't be bought goes after every one
+    // that can: "Featured" would otherwise lift a sold-out best seller to the
+    // top, and a price sort would rank it by a price the card doesn't show.
+    const sellable = (a: Product, b: Product) => Number(isSellable(b)) - Number(isSellable(a))
+    if (sort === "price-asc") list.sort((a, b) => sellable(a, b) || fromPrice(a) - fromPrice(b))
+    else if (sort === "price-desc") list.sort((a, b) => sellable(a, b) || fromPrice(b) - fromPrice(a))
+    else list.sort((a, b) => sellable(a, b) || Number(!!b.featured) - Number(!!a.featured))
     return list
   }, [all, category, band, sort])
 
