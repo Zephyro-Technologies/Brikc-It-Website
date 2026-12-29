@@ -8,6 +8,7 @@ import { useViewContent } from "../lib/use-view-content"
 import { money } from "../lib/money"
 import { downloadUrl, fileSize } from "../lib/download"
 import {
+  FORMAT_KEYS,
   FORMAT_LABELS,
   FRAME_LABELS,
   embedUrl,
@@ -394,20 +395,30 @@ export default function ProductDetailView({
 
           {!isBundle && available.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {available.map((f) => {
-                const on = f === activeFormat
+              {/* Every format gets a chip, sold or not. One the admin has
+                  switched off stays on the page greyed out, so a shopper can
+                  see it exists and isn't on offer right now — rather than
+                  the build seeming to come only one way. */}
+              {FORMAT_KEYS.map((f) => {
+                const sold = available.includes(f)
+                const on = sold && f === activeFormat
                 return (
                   <button
                     key={f}
                     type="button"
+                    disabled={!sold}
                     onClick={() => setFormat(f)}
-                    className={`mat-btn rounded-full px-4 py-2 text-sm font-semibold ${
-                      on
-                        ? "bg-[var(--foreground)] text-white shadow-[var(--shadow-1)]"
-                        : "bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--border)]"
+                    title={sold ? undefined : `${FORMAT_LABELS[f]} isn't available right now`}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold ${
+                      !sold
+                        ? "cursor-not-allowed bg-[var(--surface-2)] text-[var(--muted)] line-through opacity-50"
+                        : on
+                          ? "mat-btn bg-[var(--foreground)] text-white shadow-[var(--shadow-1)]"
+                          : "mat-btn bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--border)]"
                     }`}
                   >
                     {FORMAT_LABELS[f]}
+                    {!sold && <span className="sr-only"> (not available right now)</span>}
                   </button>
                 )
               })}
