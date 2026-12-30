@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
  * this page changes in the same commit.
  */
 
-const UPDATED = "30 October 2026"
+const UPDATED = "30 December 2026"
 
 const link = policyLink
 
@@ -73,6 +73,11 @@ export default function PrivacyPage() {
           address, your browser and those cookie IDs, so Meta can connect the sale to the ad that led to it; an order
           placed with us on WhatsApp or Instagram has none of those to send. That lets Meta tell whether our ads reach
           people who buy.
+        </p>
+        <p>
+          When you arrive from one of our ads, or from a link to us on another site, we keep a cookie of our own
+          (brikc_src) for 30 days noting which ad, post or site it was and the page you landed on, and save that
+          with your order. It tells us which of our ads lead to orders, and holds nothing about you.
         </p>
         <p>
           Meta&rsquo;s use of this is governed by{" "}

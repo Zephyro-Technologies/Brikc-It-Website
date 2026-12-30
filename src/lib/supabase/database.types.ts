@@ -509,6 +509,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          attribution: Json | null
           basket_id: string | null
           client_ip: string | null
           client_user_agent: string | null
@@ -544,6 +545,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          attribution?: Json | null
           basket_id?: string | null
           client_ip?: string | null
           client_user_agent?: string | null
@@ -579,6 +581,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          attribution?: Json | null
           basket_id?: string | null
           client_ip?: string | null
           client_user_agent?: string | null
@@ -1133,6 +1136,7 @@ export type Database = {
           p_lines: Json
           p_name: string
           p_payment_method?: string
+          p_attribution?: Json
           p_phone: string
           p_postcode: string
           p_province: string
