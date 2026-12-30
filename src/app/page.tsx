@@ -14,7 +14,7 @@ import { getCategories, getDisplays, getGuides, getProducts, getFeaturedReviews,
 import { cardTag, fromPrice, productImage, subline } from "../lib/product-view"
 import { imageProps, smallImage } from "../lib/media"
 import { STEPS } from "../content/site"
-import { BRAND, SITE_DESCRIPTION, pageMetadata } from "../lib/seo"
+import { HOME_TITLE, SITE_DESCRIPTION, pageMetadata } from "../lib/seo"
 import { siteJsonLd } from "../lib/structured-data"
 import type { Guide, Review, StoreCategory } from "../data"
 
@@ -40,7 +40,7 @@ import type { Guide, Review, StoreCategory } from "../data"
 export const revalidate = 3600
 
 export const metadata: Metadata = pageMetadata({
-  title: `${BRAND} — LEGO sets in Pakistan, built or boxed`,
+  title: HOME_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
   absolute: true,
