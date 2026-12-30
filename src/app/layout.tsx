@@ -9,7 +9,7 @@ import MetaPixel from "../components/MetaPixel"
 import { TrackVisit } from "../components/TrackVisit"
 import { getDisplays, getSettings } from "../lib/shop"
 import { ShopSettingsProvider } from "../lib/shop-settings"
-import { BRAND, SITE_DESCRIPTION, SITE_URL, TITLE_TEMPLATE } from "../lib/seo"
+import { BRAND, DEFAULT_IMAGE, HOME_TITLE, SITE_DESCRIPTION, SITE_URL, TITLE_TEMPLATE } from "../lib/seo"
 import "./globals.css"
 
 // The defaults every page starts from. Each indexable page sets its own title,
@@ -19,7 +19,7 @@ import "./globals.css"
 // forgot its own would inherit "/" and tell Google it is the homepage.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${BRAND} — LEGO sets in Pakistan, built or boxed`, template: TITLE_TEMPLATE },
+  title: { default: HOME_TITLE, template: TITLE_TEMPLATE },
   description: SITE_DESCRIPTION,
   applicationName: BRAND,
   icons: { icon: "/brand/icon.png", apple: "/brand/icon.png" },
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: BRAND,
     locale: "en_PK",
-    images: [{ url: "/brand/hero.jpg", width: 1920, height: 1071, alt: "Builds on lit display shelves" }],
+    images: [DEFAULT_IMAGE],
   },
-  twitter: { card: "summary_large_image", images: ["/brand/hero.jpg"] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_IMAGE.url] },
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

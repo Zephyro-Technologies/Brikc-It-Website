@@ -25,16 +25,21 @@ export const BRAND = "BrikcIt"
 export const ALTERNATE_NAMES = ["Brikc It", "brikc.it"]
 
 /**
- * The preview for a page with no photograph of its own: the hero's lit display
- * wall, which is already the homepage's fallback picture. 1920×1071 is close
- * enough to the 1.91:1 a large card is drawn at.
+ * The preview for a page with no photograph of its own, and what shows when
+ * someone pastes brikc.it into WhatsApp or Instagram: a made-for-sharing card,
+ * 1200×630 (the 1.91:1 a large card is drawn at), the logo and a line beside
+ * three LED-framed F1 builds. Its source is a one-off HTML layout rendered
+ * with headless Chrome; replace the file to change it, keeping the size.
  */
-const DEFAULT_IMAGE = {
-  url: "/brand/hero.jpg",
-  width: 1920,
-  height: 1071,
-  alt: "Builds on lit display shelves",
+export const DEFAULT_IMAGE = {
+  url: "/brand/share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "BrikcIt: F1 and supercar sets in LED display frames",
 }
+
+/** The homepage's title, and the default for a page that sets none. No long dash. */
+export const HOME_TITLE = `${BRAND} | LEGO sets in Pakistan, built or boxed`
 
 /** Every page's title is "<page> | BrikcIt", set as a template in the root layout. */
 export const TITLE_TEMPLATE = `%s | ${BRAND}`
@@ -116,14 +121,14 @@ export function isLegoSet(product: Product): boolean {
 }
 
 /**
- * "<name> — LEGO set in Pakistan", without saying LEGO twice when the name
- * already does; "<name> — brick-built model in Pakistan" for a model whose
+ * "<name> LEGO set in Pakistan", without saying LEGO twice when the name
+ * already does; "<name>, brick-built model in Pakistan" for a model whose
  * page disclaims LEGO.
  */
 export function modelTitle(product: Product): string {
   const { name } = product
-  if (!isLegoSet(product)) return `${name} — brick-built model in Pakistan`
-  return /\blego\b/i.test(name) ? `${name} in Pakistan` : `${name} — LEGO set in Pakistan`
+  if (!isLegoSet(product)) return `${name}, brick-built model in Pakistan`
+  return /\blego\b/i.test(name) ? `${name} in Pakistan` : `${name} LEGO set in Pakistan`
 }
 
 /**
