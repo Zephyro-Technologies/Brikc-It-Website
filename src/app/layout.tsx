@@ -6,6 +6,7 @@ import BlackFridayBar from "../components/BlackFridayBar"
 import { bfLive } from "../lib/black-friday"
 import { ScrollToTop } from "../components/ScrollToTop"
 import MetaPixel from "../components/MetaPixel"
+import { TrackVisit } from "../components/TrackVisit"
 import { getDisplays, getSettings } from "../lib/shop"
 import { ShopSettingsProvider } from "../lib/shop-settings"
 import { BRAND, SITE_DESCRIPTION, SITE_URL, TITLE_TEMPLATE } from "../lib/seo"
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en-PK">
       <body>
         <MetaPixel id={settings.metaPixelId} />
+        <TrackVisit />
         <ShopSettingsProvider value={{ lowStockAt: settings.lowStockAt }}>
           <CartProvider>
             <Suspense fallback={null}>

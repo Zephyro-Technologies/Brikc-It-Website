@@ -3,6 +3,7 @@ import { supabase } from "../../../lib/supabase/client"
 import { wireLines } from "../../../lib/order-lines"
 import { PaymentRefused, startOnlinePayment, type OnlinePayment } from "../../../lib/pay-online"
 import { mayPayOnline } from "../../../lib/rapid-gateway"
+import { SOURCE_COOKIE, readAttribution } from "../../../lib/attribution"
 
 /**
  * Takes an order from the checkout form.
@@ -87,6 +88,9 @@ export async function POST(request: Request) {
     // Sent only for an online order, so a transfer order is the same call it
     // always was and works whether or not 20261016120000 is applied yet.
     ...(online && { p_payment_method: "online" }),
+    // Where the visit came from — which ad, if it was one (src/lib/attribution.ts).
+    // Cleaned again in the database: this is a cookie, and anyone can set one.
+    p_attribution: readAttribution(cookie(request, SOURCE_COOKIE)),
   })
 
   if (error) {
