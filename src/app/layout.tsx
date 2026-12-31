@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react"
 import type { Metadata } from "next"
-import { Roboto, Roboto_Slab } from "next/font/google"
+import localFont from "next/font/local"
 import { CartProvider } from "../cart"
 import { Nav, Footer, CartDrawer } from "../components/Layout"
 import BlackFridayBar from "../components/BlackFridayBar"
@@ -15,17 +15,32 @@ import "./globals.css"
 
 // The two typefaces, served from brikc.it itself rather than fonts.googleapis.com.
 // The old CSS @import held every page blank for about a second on a phone while
-// it fetched Google's stylesheet and then the fonts. Same weights as before, so
-// nothing looks different: font-semibold (600) still resolves to 700.
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+// it fetched Google's stylesheet and then the fonts.
+//
+// The files are in the repo (src/app/fonts, Google's latin subset, both under
+// the SIL Open Font License) rather than next/font/google, which downloads them
+// during the build: when that download failed on Cloudflare the whole deploy
+// failed with it. Each file is a variable font; it is declared once per weight
+// the site used before, so a weight in between still snaps to the nearest one
+// (font-semibold, 600, renders as 700) and nothing looks different.
+const roboto = localFont({
+  src: [
+    { path: "./fonts/roboto-latin.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/roboto-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/roboto-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/roboto-latin.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/roboto-latin.woff2", weight: "900", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-roboto",
 })
-const robotoSlab = Roboto_Slab({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
+const robotoSlab = localFont({
+  src: [
+    { path: "./fonts/roboto-slab-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/roboto-slab-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/roboto-slab-latin.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/roboto-slab-latin.woff2", weight: "800", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-roboto-slab",
 })
