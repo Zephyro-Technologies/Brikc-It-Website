@@ -56,6 +56,7 @@ function GuideGrid({ guides }: { guides: Guide[] }) {
     <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6">
       <Reveal>
         <SectionHead
+          as="h1"
           title="Booklet Guides"
           desc="Step-by-step build, framing, lighting and care guides — free with every model, and readable here any time."
         />

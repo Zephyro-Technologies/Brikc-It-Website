@@ -24,6 +24,7 @@ export default async function DisplaysPage() {
     <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6">
       <Reveal>
         <SectionHead
+          as="h1"
           title="Displays"
           desc="Frames, desks and the rest of the range — the pieces a build lives on once it is finished."
         />

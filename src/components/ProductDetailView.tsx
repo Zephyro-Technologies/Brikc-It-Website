@@ -223,7 +223,10 @@ export default function ProductDetailView({
           could never engage, because truncation only happens once the box is
           allowed to be narrower than its text. */}
       <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-        <Reveal>
+        {/* Not a Reveal: this photo is the page's largest paint, and a Reveal
+            holds it at opacity 0 until the page's script runs. On a phone that
+            was most of a 10-second wait before the picture appeared. */}
+        <div>
           <div className="group relative overflow-hidden rounded-[28px] shadow-[var(--shadow-2)]">
             {/* A build with no photograph has nothing to enlarge, and opening
                 an empty overlay would lock the page's scroll behind something
@@ -241,7 +244,9 @@ export default function ProductDetailView({
                   sizes: "(min-width: 1024px) 600px, 100vw",
                 })}
                 alt={product.name}
-                loading="lazy"
+                // The first thing a visitor looks at, so it loads first.
+                loading="eager"
+                fetchPriority="high"
                 style={{ backgroundColor: "#eceae7" }}
                 className="aspect-square w-full object-cover"
               />
@@ -304,7 +309,7 @@ export default function ProductDetailView({
               ))}
             </div>
           )}
-        </Reveal>
+        </div>
 
         {/* One gap between the blocks, set here rather than as an mt-* on each
             of them. Eight separate margins had drifted to five different values
@@ -612,7 +617,7 @@ export default function ProductDetailView({
               Description
             </h2>
             <Markdown
-              text={product.description}
+              text={describeImages(product.description, product.name)}
               className="text-lg leading-relaxed text-[var(--muted)]"
             />
           </div>
@@ -708,4 +713,14 @@ export default function ProductDetailView({
       )}
     </div>
   )
+}
+
+/**
+ * Description photos are written into the Markdown as ![<file name>](url), so
+ * their alt text was "IMG_8167" or "Gemini_Generated_Image_…". A label with no
+ * space in it is a file name, not a description; it becomes the build's name,
+ * which is what Google Images and a screen reader need.
+ */
+function describeImages(markdown: string, name: string): string {
+  return markdown.replace(/!\[([^\]\s]*)\]\(/g, () => `![${name.replace(/[[\]]/g, "")}](`)
 }

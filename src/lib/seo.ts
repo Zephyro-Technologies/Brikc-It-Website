@@ -121,14 +121,20 @@ export function isLegoSet(product: Product): boolean {
 }
 
 /**
- * "<name> LEGO set in Pakistan", without saying LEGO twice when the name
- * already does; "<name>, brick-built model in Pakistan" for a model whose
- * page disclaims LEGO.
+ * A build's page title, worded the way people in Pakistan search: by name, then
+ * "price in Pakistan" ("red bull f1 car price", "lego f1 car price in pakistan"
+ * are what Search Console and Google's suggestions show).
+ *
+ *   "<name> LEGO Set, Price in Pakistan"   — without saying LEGO twice
+ *   "<name> Model, Price in Pakistan"      — a model whose page disclaims LEGO
+ *
+ * The " · " in names like "Ferrari SF-24 · Speed Champions" reads as a
+ * separator in a search result, and ™ is noise there, so both go.
  */
 export function modelTitle(product: Product): string {
-  const { name } = product
-  if (!isLegoSet(product)) return `${name}, brick-built model in Pakistan`
-  return /\blego\b/i.test(name) ? `${name} in Pakistan` : `${name} LEGO set in Pakistan`
+  const name = product.name.replace(/\s*·\s*/g, " ").replace(/[™®]/g, "").replace(/\s+/g, " ").trim()
+  if (!isLegoSet(product)) return `${name} Model, Price in Pakistan`
+  return /\blego\b/i.test(name) ? `${name}, Price in Pakistan` : `${name} LEGO Set, Price in Pakistan`
 }
 
 /**

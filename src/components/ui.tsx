@@ -94,19 +94,22 @@ export function SectionHead({
   desc,
   dark = false,
   action,
+  as: Heading = "h2",
 }: {
   title: string
   desc: string
   dark?: boolean
   action?: ReactNode
+  /** "h1" when this is the page's own title, so the page has exactly one. */
+  as?: "h1" | "h2"
 }) {
   return (
     <div className="mb-8">
       {/* The action sits on the title's line, not down beside the description. */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <h2 className="font-display text-4xl tracking-tight sm:text-5xl" style={{ fontWeight: 800 }}>
+        <Heading className="font-display text-4xl tracking-tight sm:text-5xl" style={{ fontWeight: 800 }}>
           {title}
-        </h2>
+        </Heading>
         {action && <div className="flex-none">{action}</div>}
       </div>
       <p className={`mt-3 max-w-2xl text-lg ${dark ? "text-white/60" : "text-[var(--muted)]"}`}>
