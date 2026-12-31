@@ -1,4 +1,5 @@
 import { getDisplays, getGuides, getProductSlugs } from "./shop"
+import { COLLECTION_LIST } from "../content/collections"
 
 /**
  * Which pages a row change makes stale.
@@ -25,6 +26,8 @@ export type Change = {
 
 const HOME = "/"
 const BEST_SELLERS = "/best-sellers"
+/** The landing pages that list builds by kind: they change whenever a build does. */
+const COLLECTIONS = COLLECTION_LIST.map((c) => c.path)
 const DISPLAYS = "/displays"
 const BOOKLETS = "/booklets"
 const GUIDES = "/guides"
@@ -48,6 +51,7 @@ async function everything(): Promise<string[]> {
   return [
     HOME,
     BEST_SELLERS,
+    ...COLLECTIONS,
     DISPLAYS,
     BOOKLETS,
     GUIDES,
@@ -70,12 +74,12 @@ async function productPages(change: Change): Promise<string[]> {
   // A bundle lives in the shop grid and has a page there, but it is not a
   // build you assemble, so it never appears on /guides.
   if (change.kind === "bundle") {
-    return [HOME, BEST_SELLERS, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
+    return [HOME, BEST_SELLERS, ...COLLECTIONS, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
   }
   // GUIDES lists every model by name and photograph whether or not it has a
   // manual yet, so a build arriving, being renamed, or having its PDF swapped
   // changes that page as surely as it changes the catalogue.
-  return [HOME, BEST_SELLERS, GUIDES, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
+  return [HOME, BEST_SELLERS, ...COLLECTIONS, GUIDES, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
 }
 
 export async function pathsFor(change: Change): Promise<string[]> {
@@ -90,7 +94,7 @@ export async function pathsFor(change: Change): Promise<string[]> {
     // on every build's page. A rename cascades to the builds carrying it, so
     // this is genuinely wider than the row that changed.
     case "categories":
-      return [HOME, BEST_SELLERS, ...(await getProductSlugs()).map((s) => `/shop/${s}`)]
+      return [HOME, BEST_SELLERS, ...COLLECTIONS, ...(await getProductSlugs()).map((s) => `/shop/${s}`)]
 
     // Lead times, the low-stock threshold every card reads, and the Instagram
     // handle in the footer of every page. There is no narrower answer.

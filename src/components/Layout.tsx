@@ -8,6 +8,7 @@ import { lineLabel, useCart } from "../cart"
 import { money } from "../lib/money"
 import { imageProps } from "../lib/media"
 import { navLinks } from "../content/site"
+import { COLLECTION_LINKS } from "../content/collections"
 import { BUSINESS, POLICY_LINKS, telHref } from "../content/business"
 
 /**
@@ -441,6 +442,15 @@ export function Footer({
           <h4 className="text-sm font-bold tracking-wider text-white/50 uppercase">Explore</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             {nav.map((n) => (
+              <li key={n.to}>
+                <Link href={n.to} className="text-white/85 hover:text-[var(--primary-2)]">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+            {/* The landing pages, linked from every page so search engines
+                find them and treat them as part of the site, not orphans. */}
+            {COLLECTION_LINKS.map((n) => (
               <li key={n.to}>
                 <Link href={n.to} className="text-white/85 hover:text-[var(--primary-2)]">
                   {n.label}

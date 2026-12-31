@@ -14,6 +14,7 @@ import { getCategories, getDisplays, getGuides, getProducts, getFeaturedReviews,
 import { cardTag, fromPrice, productImage, subline } from "../lib/product-view"
 import { imageProps, smallImage } from "../lib/media"
 import { STEPS } from "../content/site"
+import { COLLECTION_LINKS } from "../content/collections"
 import { HOME_TITLE, SITE_DESCRIPTION, pageMetadata } from "../lib/seo"
 import { siteJsonLd } from "../lib/structured-data"
 import type { Guide, Review, StoreCategory } from "../data"
@@ -152,6 +153,17 @@ function ShopPreview({ products }: { products: Product[] }) {
             action={<ExploreMore to="/shop" label="Explore the full shop" />}
           />
         </Reveal>
+        <nav aria-label="Collections" className="-mt-2 mb-7 flex flex-wrap gap-2.5">
+          {COLLECTION_LINKS.map((c) => (
+            <Link
+              key={c.to}
+              href={c.to}
+              className="mat-btn rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-1)] hover:text-[var(--primary)]"
+            >
+              {c.label}
+            </Link>
+          ))}
+        </nav>
         {products.length === 0 ? (
           <ComingSoon note="The first builds are on their way." />
         ) : (
