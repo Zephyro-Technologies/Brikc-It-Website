@@ -6,7 +6,6 @@ import { pageMetadata } from "../../../lib/seo"
 
 /** A floor under the cache; see the note in src/app/page.tsx. */
 export const revalidate = 3600
-export const dynamicParams = false
 
 export function generateStaticParams() {
   return BUYING_GUIDES.map((g) => ({ slug: g.slug }))
