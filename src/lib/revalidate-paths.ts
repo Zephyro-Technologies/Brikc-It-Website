@@ -34,6 +34,8 @@ const GUIDES = "/guides"
 // Names every build and booklet, so one arriving, going or being renamed
 // changes it. Prices are not in it, but it rides along when everything goes.
 const SITEMAP = "/sitemap.xml"
+/** The Merchant Center feed: prices and stock, so it follows every build change. */
+const FEED = "/merchant-feed.xml"
 // The written pages. They read the Instagram handle, the lead times and the
 // hand-delivery towns from settings, and every page carries the footer.
 const WRITTEN = ["/contact", "/how-it-works", "/shipping-policy", "/refund-policy", "/terms", "/privacy"]
@@ -56,6 +58,7 @@ async function everything(): Promise<string[]> {
     BOOKLETS,
     GUIDES,
     SITEMAP,
+    FEED,
     ...WRITTEN,
     ...models.map((s) => `/shop/${s}`),
     ...displays.map((d) => `/displays/${d.slug}`),
@@ -74,12 +77,12 @@ async function productPages(change: Change): Promise<string[]> {
   // A bundle lives in the shop grid and has a page there, but it is not a
   // build you assemble, so it never appears on /guides.
   if (change.kind === "bundle") {
-    return [HOME, BEST_SELLERS, ...COLLECTIONS, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
+    return [HOME, BEST_SELLERS, ...COLLECTIONS, SITEMAP, FEED, ...slugs.map((s) => `/shop/${s}`)]
   }
   // GUIDES lists every model by name and photograph whether or not it has a
   // manual yet, so a build arriving, being renamed, or having its PDF swapped
   // changes that page as surely as it changes the catalogue.
-  return [HOME, BEST_SELLERS, ...COLLECTIONS, GUIDES, SITEMAP, ...slugs.map((s) => `/shop/${s}`)]
+  return [HOME, BEST_SELLERS, ...COLLECTIONS, GUIDES, SITEMAP, FEED, ...slugs.map((s) => `/shop/${s}`)]
 }
 
 export async function pathsFor(change: Change): Promise<string[]> {
@@ -94,7 +97,7 @@ export async function pathsFor(change: Change): Promise<string[]> {
     // on every build's page. A rename cascades to the builds carrying it, so
     // this is genuinely wider than the row that changed.
     case "categories":
-      return [HOME, BEST_SELLERS, ...COLLECTIONS, ...(await getProductSlugs()).map((s) => `/shop/${s}`)]
+      return [HOME, BEST_SELLERS, ...COLLECTIONS, FEED, ...(await getProductSlugs()).map((s) => `/shop/${s}`)]
 
     // Lead times, the low-stock threshold every card reads, and the Instagram
     // handle in the footer of every page. There is no narrower answer.
