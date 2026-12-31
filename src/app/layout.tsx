@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react"
 import type { Metadata } from "next"
+import { Roboto, Roboto_Slab } from "next/font/google"
 import { CartProvider } from "../cart"
 import { Nav, Footer, CartDrawer } from "../components/Layout"
 import BlackFridayBar from "../components/BlackFridayBar"
@@ -11,6 +12,23 @@ import { getDisplays, getSettings } from "../lib/shop"
 import { ShopSettingsProvider } from "../lib/shop-settings"
 import { BRAND, DEFAULT_IMAGE, HOME_TITLE, SITE_DESCRIPTION, SITE_URL, TITLE_TEMPLATE } from "../lib/seo"
 import "./globals.css"
+
+// The two typefaces, served from brikc.it itself rather than fonts.googleapis.com.
+// The old CSS @import held every page blank for about a second on a phone while
+// it fetched Google's stylesheet and then the fonts. Same weights as before, so
+// nothing looks different: font-semibold (600) still resolves to 700.
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700", "900"],
+  display: "swap",
+  variable: "--font-roboto",
+})
+const robotoSlab = Roboto_Slab({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+  display: "swap",
+  variable: "--font-roboto-slab",
+})
 
 // The defaults every page starts from. Each indexable page sets its own title,
 // description, canonical and preview through pageMetadata() in src/lib/seo.ts;
@@ -41,7 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const hasDisplays = displays.length > 0
 
   return (
-    <html lang="en-PK">
+    <html lang="en-PK" className={`${roboto.variable} ${robotoSlab.variable}`}>
       <body>
         <MetaPixel id={settings.metaPixelId} />
         <TrackVisit />
