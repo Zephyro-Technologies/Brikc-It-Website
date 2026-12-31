@@ -9,6 +9,7 @@ import { money } from "../lib/money"
 import { imageProps } from "../lib/media"
 import { navLinks } from "../content/site"
 import { COLLECTION_LINKS } from "../content/collections"
+import { BUYING_GUIDES_PATH } from "../content/buying-guides"
 import { BUSINESS, POLICY_LINKS, telHref } from "../content/business"
 
 /**
@@ -457,6 +458,11 @@ export function Footer({
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={BUYING_GUIDES_PATH} className="text-white/85 hover:text-[var(--primary-2)]">
+                Buying guides
+              </Link>
+            </li>
           </ul>
         </div>
 

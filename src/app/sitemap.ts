@@ -1,4 +1,5 @@
 import { COLLECTION_LIST } from "../content/collections"
+import { BUYING_GUIDE_PATHS } from "../content/buying-guides"
 import type { MetadataRoute } from "next"
 import { getGuides, getSitemapProducts } from "../lib/shop"
 import { largeImage } from "../lib/media"
@@ -45,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(hasDisplays ? [{ url: absoluteUrl("/displays"), lastModified: latest }] : []),
     { url: absoluteUrl("/guides"), lastModified: latest },
     { url: absoluteUrl("/booklets") },
+    ...BUYING_GUIDE_PATHS.map((path) => ({ url: absoluteUrl(path) })),
     ...builds,
     ...guides.map((g) => ({ url: absoluteUrl(`/booklets/${g.slug}`) })),
     ...WRITTEN.map((path) => ({ url: absoluteUrl(path) })),
